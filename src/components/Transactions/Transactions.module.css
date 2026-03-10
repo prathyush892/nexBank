@@ -1,0 +1,92 @@
+.page { display: flex; flex-direction: column; gap: 20px; }
+
+.summaryBar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.summaryItem { flex: 1; padding: 0 20px; }
+.summaryLabel { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; font-family: var(--font-mono); }
+.summaryValue { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; color: var(--text-primary); letter-spacing: -0.02em; }
+.divider { width: 1px; height: 40px; background: var(--border); flex-shrink: 0; }
+.green { color: var(--green); }
+.red   { color: var(--red); }
+
+.filterCard { padding: 20px; }
+.filterRow { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.searchBox {
+  flex: 1; display: flex; align-items: center; gap: 10px;
+  background: var(--bg-base); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 1rem; color: var(--text-muted); min-width: 200px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.searchBox:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim); }
+.searchInput { flex: 1; background: none; border: none; outline: none; font-family: var(--font-display); font-size: 0.85rem; color: var(--text-primary); }
+.searchInput::placeholder { color: var(--text-muted); }
+.clearBtn { color: var(--text-muted); font-size: 0.8rem; transition: color 0.2s; }
+.clearBtn:hover { color: var(--red); }
+.select {
+  background: var(--bg-base); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+  color: var(--text-primary); font-family: var(--font-display);
+  font-size: 0.82rem; outline: none; cursor: pointer;
+}
+.catRow { display: flex; gap: 8px; flex-wrap: wrap; }
+.catBtn {
+  font-family: var(--font-mono); font-size: 0.7rem;
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--border); color: var(--text-muted);
+  background: var(--bg-base); transition: all 0.2s;
+}
+.catBtn:hover { border-color: var(--gold); color: var(--text-primary); }
+.catActive { background: var(--gold-dim); color: var(--gold); border-color: rgba(201,150,58,0.3); }
+
+.tableCard { padding: 0; overflow: hidden; }
+.tableHead {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  padding: 14px 24px; border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.65rem;
+  color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--bg-base);
+}
+.tableRow {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  padding: 14px 24px; border-bottom: 1px solid rgba(160,140,110,0.1);
+  align-items: center; transition: background 0.15s;
+  animation: fadeIn 0.3s var(--ease) forwards; opacity: 1;
+}
+.tableRow:hover { background: var(--bg-hover); }
+.tableRow:last-child { border-bottom: none; }
+
+.merchantCell { display: flex; align-items: center; gap: 12px; }
+.txnIcon { font-size: 1.2rem; }
+.merchantName { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.catBadge {
+  font-family: var(--font-mono); font-size: 0.64rem;
+  padding: 3px 10px; border-radius: 20px;
+  background: var(--bg-base); color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.dateCell { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+.statusBadge {
+  font-family: var(--font-mono); font-size: 0.64rem;
+  padding: 3px 10px; border-radius: 20px;
+  background: var(--green-dim); color: var(--green);
+  border: 1px solid rgba(42,125,79,0.2);
+}
+.amountCell { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--text-primary); text-align: right; }
+.empty { padding: 40px; text-align: center; color: var(--text-muted); font-family: var(--font-mono); }
+.tableFooter { padding: 14px 24px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); background: var(--bg-base); }
+
+@media (max-width: 768px) {
+  .summaryBar { flex-direction: column; gap: 16px; }
+  .divider { display: none; }
+  .tableHead { display: none; }
+  .tableRow { grid-template-columns: 1fr auto; }
+  .tableRow > div:nth-child(2), .tableRow > div:nth-child(3), .tableRow > div:nth-child(4) { display: none; }
+}

@@ -1,0 +1,25 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-base);
+}
+
+.content {
+  margin-top: 90px;
+  padding: 28px 28px 48px;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .main { margin-left: 0; }
+  .content { padding: 20px 16px 36px; margin-top: 90px; }
+}
