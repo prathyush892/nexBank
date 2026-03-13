@@ -17,7 +17,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 22px;
-  opacity: 0;
+  /* opacity: 0; */
   animation: fadeUp 0.5s var(--ease) forwards;
   transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
   box-shadow: var(--shadow-sm);
